@@ -133,7 +133,43 @@ app.post("/send", authenticate, async (req, res) => {
     res.status(500).json({ error: "Message sending failed" });
   }
 });
-
+app.get("/pair-page", (req, res) => {
+  res.type("html").send(`<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pair WhatsApp</title>
+<style>
+body{font-family:sans-serif;max-width:420px;margin:24px auto;padding:0 16px}
+input,button{width:100%;padding:12px;margin:8px 0;font-size:16px;box-sizing:border-box}
+#out{font-size:28px;font-weight:bold;letter-spacing:3px;text-align:center;margin-top:16px}
+</style></head>
+<body>
+<h2>Unganisha WhatsApp</h2>
+<input id="key" type="password" placeholder="API_KEY yako">
+<input id="phone" type="tel" placeholder="2557XXXXXXXX">
+<button id="go">Pata pairing code</button>
+<div id="out"></div>
+<script>
+document.getElementById("go").onclick = async () => {
+  const out = document.getElementById("out");
+  out.textContent = "Inasubiri...";
+  try {
+    const r = await fetch("/pair", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + document.getElementById("key").value.trim()
+      },
+      body: JSON.stringify({ phone: document.getElementById("phone").value })
+    });
+    const d = await r.json();
+    out.textContent = d.pairingCode || d.error;
+  } catch (e) {
+    out.textContent = "Hitilafu ya mtandao";
+  }
+};
+</script></body></html>`);
+});
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`Server running on port ${PORT}`);
   startWhatsApp().catch(() => {

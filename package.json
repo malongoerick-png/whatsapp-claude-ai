@@ -1,0 +1,22 @@
+
+{
+  "name": "whatsapp-claude-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal WhatsApp AI assistant powered by Claude and MCP",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "@whiskeysockets/baileys": "^6.7.18",
+    "express": "^4.21.2",
+    "qrcode": "^1.5.4",
+    "zod": "^3.24.2"
+  }
+}
